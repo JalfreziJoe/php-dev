@@ -8,12 +8,14 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 services:
-  server:
+  php:
     build:
       context: .
     ports:
       - 9000:80
-
+    volumes:
+      - ./src:/var/www/html
+    container_name: php-dev
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to
 # start the database before your application. The `db-data` volume persists the
